@@ -1,0 +1,26 @@
+// Configuration file template
+// Copy this file to config.h and fill in your values
+
+// WiFi credentials
+const char* WIFI_SSID = "YOUR_WIFI_SSID";
+const char* WIFI_PASS = "YOUR_WIFI_PASSWORD";
+
+// ZTM API configuration
+// Get your API key from: https://api.um.warszawa.pl/
+const char* API_KEY = "YOUR_API_KEY_HERE";
+
+// Stop configuration
+// Find stop IDs and names using the ZTM API or Postman collection
+// Step 1: Use "Get List of Stops" API to find your stops
+// Step 2: Look for "nazwa_zespolu" field in the response for your stop IDs
+const char* TRAM_STOP_ID = "2005";  // Your tram stop ID (zespol from API)
+const char* TRAM_STOP_NR = "03";    // Your tram stop number (slupek from API)
+const char* TRAM_STOP_NAME = "Praga-Pld. Ratusz";  // Stop name (nazwa_zespolu from API)
+
+const char* BUS_STOP_ID = "2413";   // Your bus stop ID (zespol from API)
+const char* BUS_STOP_NR = "03";     // Your bus stop number (slupek from API)
+const char* BUS_STOP_NAME = "Terespolska";  // Stop name (nazwa_zespolu from API)
+
+// Lines to monitor (find these using the API)
+const char* TRAM_LINES[] = {"24", "26", "22", "3", "6", "9"};
+const char* BUS_LINES[] = {"123", "202", "173"};

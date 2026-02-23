@@ -1,0 +1,29 @@
+# Configuration with secrets
+config.h
+schedule/config.h
+
+# Certificate files (may contain sensitive data)
+*.pem
+chain.pem
+cert.pem
+
+# Arduino build files
+*.hex
+*.elf
+*.bin
+build/
+*.o
+*.d
+
+# IDE files
+.vscode/
+.idea/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*~

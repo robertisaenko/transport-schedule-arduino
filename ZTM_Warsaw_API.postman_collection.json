@@ -1,0 +1,762 @@
+{
+	"info": {
+		"_postman_id": "ztm-warsaw-api-collection",
+		"name": "ZTM Warsaw API - Schedule Arduino",
+		"description": "Complete ZTM Warsaw API collection including utility requests (stops, lines) and example departure time requests from schedule.ino Arduino sketch",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "API Utilities",
+			"item": [
+				{
+					"name": "1. Get List of Stops",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://api.um.warszawa.pl/api/action/dbtimetable_get/?id=ab75c33d-3a26-4342-b36a-6e5fef0a3ac3&apikey=YOUR_API_KEY_HERE",
+							"protocol": "https",
+							"host": [
+								"api",
+								"um",
+								"warszawa",
+								"pl"
+							],
+							"path": [
+								"api",
+								"action",
+								"dbtimetable_get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "ab75c33d-3a26-4342-b36a-6e5fef0a3ac3"
+								},
+								{
+									"key": "apikey",
+									"value": "YOUR_API_KEY_HERE"
+								}
+							]
+						},
+						"description": "Returns list of all stops with:\n- zespol (stop group ID)\n- slupek (stop pole number)\n- nazwa_zespolu (stop group name)\n- szer_geo (latitude)\n- dlug_geo (longitude)\n\nUpdated once daily."
+					}
+				},
+				{
+					"name": "2. Get Available Lines for Stop",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://api.um.warszawa.pl/api/action/dbtimetable_get/?id=88cd555f-6f31-43ca-9de4-66c479ad5942&busstopId=5070&busstopNr=03&apikey=YOUR_API_KEY_HERE",
+							"protocol": "https",
+							"host": [
+								"api",
+								"um",
+								"warszawa",
+								"pl"
+							],
+							"path": [
+								"api",
+								"action",
+								"dbtimetable_get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "88cd555f-6f31-43ca-9de4-66c479ad5942"
+								},
+								{
+									"key": "busstopId",
+									"value": "5070",
+									"description": "Stop group ID (zespol from step 1)"
+								},
+								{
+									"key": "busstopNr",
+									"value": "03",
+									"description": "Stop pole number (slupek from step 1)"
+								},
+								{
+									"key": "apikey",
+									"value": "YOUR_API_KEY_HERE"
+								}
+							]
+						},
+						"description": "Returns available line numbers for a specific stop.\n\nParameters:\n- busstopId: Stop group ID (zespol)\n- busstopNr: Stop pole number (slupek)\n\nUpdated once daily."
+					}
+				},
+				{
+					"name": "3. Get Departure Times",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://api.um.warszawa.pl/api/action/dbtimetable_get/?id=e923fa0e-d96c-43f9-ae6e-60518c9f3238&busstopId=5070&busstopNr=03&line=20&apikey=YOUR_API_KEY_HERE",
+							"protocol": "https",
+							"host": [
+								"api",
+								"um",
+								"warszawa",
+								"pl"
+							],
+							"path": [
+								"api",
+								"action",
+								"dbtimetable_get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "e923fa0e-d96c-43f9-ae6e-60518c9f3238"
+								},
+								{
+									"key": "busstopId",
+									"value": "5070",
+									"description": "Stop group ID (zespol)"
+								},
+								{
+									"key": "busstopNr",
+									"value": "03",
+									"description": "Stop pole number (slupek)"
+								},
+								{
+									"key": "line",
+									"value": "20",
+									"description": "Line number (from step 2)"
+								},
+								{
+									"key": "apikey",
+									"value": "YOUR_API_KEY_HERE"
+								}
+							]
+						},
+						"description": "Returns departure times for a specific line at a stop.\n\nReturns:\n- brygada (brigade ID)\n- kierunek (direction)\n- trasa (route)\n- czas (scheduled departure time)\n- symbol_1, symbol_2 (additional info)\n\nUpdated once daily. Polish characters encoded in UTF-8."
+					}
+				}
+			],
+			"description": "Utility requests to discover stops and lines. Use these before configuring your Arduino sketch."
+		},
+		{
+			"name": "Tram Stop 2005-03",
+			"item": [
+				{
+					"name": "Tram Line 24",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Host",
+								"value": "api.um.warszawa.pl"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Connection",
+								"value": "close"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Arduino/1.0"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://api.um.warszawa.pl/api/action/dbtimetable_get/?id=e923fa0e-d96c-43f9-ae6e-60518c9f3238&busstopId=2005&busstopNr=03&line=24&apikey=YOUR_API_KEY_HERE",
+							"protocol": "https",
+							"host": [
+								"api",
+								"um",
+								"warszawa",
+								"pl"
+							],
+							"path": [
+								"api",
+								"action",
+								"dbtimetable_get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "e923fa0e-d96c-43f9-ae6e-60518c9f3238"
+								},
+								{
+									"key": "busstopId",
+									"value": "2005"
+								},
+								{
+									"key": "busstopNr",
+									"value": "03"
+								},
+								{
+									"key": "line",
+									"value": "24"
+								},
+								{
+									"key": "apikey",
+									"value": "YOUR_API_KEY_HERE"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Tram Line 26",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Host",
+								"value": "api.um.warszawa.pl"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Connection",
+								"value": "close"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Arduino/1.0"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://api.um.warszawa.pl/api/action/dbtimetable_get/?id=e923fa0e-d96c-43f9-ae6e-60518c9f3238&busstopId=2005&busstopNr=03&line=26&apikey=YOUR_API_KEY_HERE",
+							"protocol": "https",
+							"host": [
+								"api",
+								"um",
+								"warszawa",
+								"pl"
+							],
+							"path": [
+								"api",
+								"action",
+								"dbtimetable_get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "e923fa0e-d96c-43f9-ae6e-60518c9f3238"
+								},
+								{
+									"key": "busstopId",
+									"value": "2005"
+								},
+								{
+									"key": "busstopNr",
+									"value": "03"
+								},
+								{
+									"key": "line",
+									"value": "26"
+								},
+								{
+									"key": "apikey",
+									"value": "YOUR_API_KEY_HERE"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Tram Line 22",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Host",
+								"value": "api.um.warszawa.pl"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Connection",
+								"value": "close"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Arduino/1.0"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://api.um.warszawa.pl/api/action/dbtimetable_get/?id=e923fa0e-d96c-43f9-ae6e-60518c9f3238&busstopId=2005&busstopNr=03&line=22&apikey=YOUR_API_KEY_HERE",
+							"protocol": "https",
+							"host": [
+								"api",
+								"um",
+								"warszawa",
+								"pl"
+							],
+							"path": [
+								"api",
+								"action",
+								"dbtimetable_get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "e923fa0e-d96c-43f9-ae6e-60518c9f3238"
+								},
+								{
+									"key": "busstopId",
+									"value": "2005"
+								},
+								{
+									"key": "busstopNr",
+									"value": "03"
+								},
+								{
+									"key": "line",
+									"value": "22"
+								},
+								{
+									"key": "apikey",
+									"value": "YOUR_API_KEY_HERE"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Tram Line 3",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Host",
+								"value": "api.um.warszawa.pl"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Connection",
+								"value": "close"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Arduino/1.0"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://api.um.warszawa.pl/api/action/dbtimetable_get/?id=e923fa0e-d96c-43f9-ae6e-60518c9f3238&busstopId=2005&busstopNr=03&line=3&apikey=YOUR_API_KEY_HERE",
+							"protocol": "https",
+							"host": [
+								"api",
+								"um",
+								"warszawa",
+								"pl"
+							],
+							"path": [
+								"api",
+								"action",
+								"dbtimetable_get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "e923fa0e-d96c-43f9-ae6e-60518c9f3238"
+								},
+								{
+									"key": "busstopId",
+									"value": "2005"
+								},
+								{
+									"key": "busstopNr",
+									"value": "03"
+								},
+								{
+									"key": "line",
+									"value": "3"
+								},
+								{
+									"key": "apikey",
+									"value": "YOUR_API_KEY_HERE"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Tram Line 6",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Host",
+								"value": "api.um.warszawa.pl"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Connection",
+								"value": "close"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Arduino/1.0"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://api.um.warszawa.pl/api/action/dbtimetable_get/?id=e923fa0e-d96c-43f9-ae6e-60518c9f3238&busstopId=2005&busstopNr=03&line=6&apikey=YOUR_API_KEY_HERE",
+							"protocol": "https",
+							"host": [
+								"api",
+								"um",
+								"warszawa",
+								"pl"
+							],
+							"path": [
+								"api",
+								"action",
+								"dbtimetable_get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "e923fa0e-d96c-43f9-ae6e-60518c9f3238"
+								},
+								{
+									"key": "busstopId",
+									"value": "2005"
+								},
+								{
+									"key": "busstopNr",
+									"value": "03"
+								},
+								{
+									"key": "line",
+									"value": "6"
+								},
+								{
+									"key": "apikey",
+									"value": "YOUR_API_KEY_HERE"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Tram Line 9",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Host",
+								"value": "api.um.warszawa.pl"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Connection",
+								"value": "close"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Arduino/1.0"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://api.um.warszawa.pl/api/action/dbtimetable_get/?id=e923fa0e-d96c-43f9-ae6e-60518c9f3238&busstopId=2005&busstopNr=03&line=9&apikey=YOUR_API_KEY_HERE",
+							"protocol": "https",
+							"host": [
+								"api",
+								"um",
+								"warszawa",
+								"pl"
+							],
+							"path": [
+								"api",
+								"action",
+								"dbtimetable_get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "e923fa0e-d96c-43f9-ae6e-60518c9f3238"
+								},
+								{
+									"key": "busstopId",
+									"value": "2005"
+								},
+								{
+									"key": "busstopNr",
+									"value": "03"
+								},
+								{
+									"key": "line",
+									"value": "9"
+								},
+								{
+									"key": "apikey",
+									"value": "YOUR_API_KEY_HERE"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Bus Stop 2413-03",
+			"item": [
+				{
+					"name": "Bus Line 123",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Host",
+								"value": "api.um.warszawa.pl"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Connection",
+								"value": "close"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Arduino/1.0"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://api.um.warszawa.pl/api/action/dbtimetable_get/?id=e923fa0e-d96c-43f9-ae6e-60518c9f3238&busstopId=2413&busstopNr=03&line=123&apikey=YOUR_API_KEY_HERE",
+							"protocol": "https",
+							"host": [
+								"api",
+								"um",
+								"warszawa",
+								"pl"
+							],
+							"path": [
+								"api",
+								"action",
+								"dbtimetable_get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "e923fa0e-d96c-43f9-ae6e-60518c9f3238"
+								},
+								{
+									"key": "busstopId",
+									"value": "2413"
+								},
+								{
+									"key": "busstopNr",
+									"value": "03"
+								},
+								{
+									"key": "line",
+									"value": "123"
+								},
+								{
+									"key": "apikey",
+									"value": "YOUR_API_KEY_HERE"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Bus Line 202",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Host",
+								"value": "api.um.warszawa.pl"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Connection",
+								"value": "close"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Arduino/1.0"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://api.um.warszawa.pl/api/action/dbtimetable_get/?id=e923fa0e-d96c-43f9-ae6e-60518c9f3238&busstopId=2413&busstopNr=03&line=202&apikey=YOUR_API_KEY_HERE",
+							"protocol": "https",
+							"host": [
+								"api",
+								"um",
+								"warszawa",
+								"pl"
+							],
+							"path": [
+								"api",
+								"action",
+								"dbtimetable_get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "e923fa0e-d96c-43f9-ae6e-60518c9f3238"
+								},
+								{
+									"key": "busstopId",
+									"value": "2413"
+								},
+								{
+									"key": "busstopNr",
+									"value": "03"
+								},
+								{
+									"key": "line",
+									"value": "202"
+								},
+								{
+									"key": "apikey",
+									"value": "YOUR_API_KEY_HERE"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Bus Line 173",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Host",
+								"value": "api.um.warszawa.pl"
+							},
+							{
+								"key": "Cache-Control",
+								"value": "no-cache"
+							},
+							{
+								"key": "Connection",
+								"value": "close"
+							},
+							{
+								"key": "User-Agent",
+								"value": "Arduino/1.0"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://api.um.warszawa.pl/api/action/dbtimetable_get/?id=e923fa0e-d96c-43f9-ae6e-60518c9f3238&busstopId=2413&busstopNr=03&line=173&apikey=YOUR_API_KEY_HERE",
+							"protocol": "https",
+							"host": [
+								"api",
+								"um",
+								"warszawa",
+								"pl"
+							],
+							"path": [
+								"api",
+								"action",
+								"dbtimetable_get"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "e923fa0e-d96c-43f9-ae6e-60518c9f3238"
+								},
+								{
+									"key": "busstopId",
+									"value": "2413"
+								},
+								{
+									"key": "busstopNr",
+									"value": "03"
+								},
+								{
+									"key": "line",
+									"value": "173"
+								},
+								{
+									"key": "apikey",
+									"value": "YOUR_API_KEY_HERE"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}
